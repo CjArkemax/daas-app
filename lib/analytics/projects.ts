@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { projects } from "@/db/schema";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 
 
 export async function listProjectsForUser(userId: string){// gives all project 
