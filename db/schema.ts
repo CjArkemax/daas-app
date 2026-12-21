@@ -56,6 +56,20 @@ export const tasks = pgTable('tasks', {
     index("tasks_project_id_status_idx").on(table.projectId, table.status),
     unique("project_id_id_unique").on(table.projectId, table.id)
 ]);
+// 4. TASK STEPS
+export const taskSteps = pgTable('task_steps', {
+    id: uuid("id").primaryKey().defaultRandom(),
+    taskId: uuid("task_id").notNull().references(() => tasks.id, {onDelete: 'cascade'}),
+    userId: uuid("user_id").notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+    title: text("title").notNull(),
+    position: integer("position").notNull(),
+    completedAt: timestamp("completed_at", {withTimezone: true}),
+    createdAt: timestamp("created_at", {withTimezone:true}).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", {withTimezone:true}).notNull().defaultNow(),
+}, (t)=>[
+    index('idx_task_steps_task_id_position').on(t.taskId, t.position),
+    index('idx_task_steps_user_id').on(t.userId),
+])
 
 // 4. FOCUS SESSIONS
 export const focusSessions = pgTable('focus_sessions', {
