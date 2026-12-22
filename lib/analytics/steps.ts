@@ -1,7 +1,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { taskSteps } from "@/db/schema";
-import type { Step } from "@/actions/steps";
+import { Step } from "../types/steps";
 
 export async function listStepsForTask(  userId: string,  taskId: string): Promise<Step[]> {
   const rows = await db

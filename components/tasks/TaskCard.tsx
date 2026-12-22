@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import type { Step } from "@/actions/steps";
 import { TaskSteps } from "./TaskSteps";
+import { Step } from "@/lib/types/steps";
 
 interface TaskCardProps {
   task: {

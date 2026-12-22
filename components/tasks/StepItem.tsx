@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { X } from "lucide-react";
-import type { Step } from "@/actions/steps";
+import { Step } from "@/lib/types/steps";
 
 interface StepItemProps {
   step: Step;
@@ -38,7 +38,7 @@ export function StepItem({ step, onToggle, onDelete }: StepItemProps) {
     clearHoverTimer();
     hoverTimerRef.current = setTimeout(() => {
       setShowDelete(true);
-    }, 200);
+    }, 500);
   }
 
   function handleMouseLeave() {
@@ -62,7 +62,7 @@ export function StepItem({ step, onToggle, onDelete }: StepItemProps) {
       {...listeners}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="flex cursor-grab items-center gap-2 rounded active:cursor-grabbing"
+      className="flex cursor-grab touch-none select-none items-center gap-2 rounded active:cursor-grabbing"
     >
       {/* <span className="text-muted-foreground">
         <GripVertical className="h-4 w-4" />
@@ -73,6 +73,7 @@ export function StepItem({ step, onToggle, onDelete }: StepItemProps) {
         checked={isCompleted}
         onChange={() => onToggle(step.id)}
         onPointerDown={(e) => e.stopPropagation()}
+        onTouchStart={(e) => e.stopPropagation()}
       />
 
       <span
@@ -83,17 +84,20 @@ export function StepItem({ step, onToggle, onDelete }: StepItemProps) {
         {step.title}
       </span>
 
-      {showDelete && (
-        <button
-          type="button"
-          aria-label="Delete step"
-          onClick={() => onDelete(step.id)}
-          onPointerDown={(e) => e.stopPropagation()}
-          className="ml-auto text-muted-foreground hover:text-foreground"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      )}
+      <button
+        type="button"
+        aria-label="Delete step"
+        onClick={() => onDelete(step.id)}
+        onPointerDown={(e) => e.stopPropagation()}
+        onTouchStart={(e) => e.stopPropagation()}
+        className={`ml-auto text-muted-foreground hover:text-foreground ${
+          showDelete
+            ? "opacity-100"
+            : "opacity-100 md:pointer-events-none md:opacity-0"
+        }`}
+      >
+        <X className="h-4 w-4" />
+      </button>
     </li>
   );
 }

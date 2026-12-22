@@ -21,12 +21,12 @@ import {
   deleteStep,
   reorderSteps,
   toggleStep,
-  type Step,
 } from "@/actions/steps";
 import { completeTask } from "@/actions/tasks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StepItem } from "./StepItem";
+import { Step } from "@/lib/types/steps";
 
 interface TaskStepsProps {
   task: {

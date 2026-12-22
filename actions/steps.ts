@@ -3,23 +3,13 @@
 import { db } from "@/db";
 import { tasks, taskSteps } from "@/db/schema";
 import { requireUser } from "@/lib/auth/requireUser";
+import { Step } from "@/lib/types/steps";
 import { createStepSchema, deleteStepSchema, reorderStepsSchema, toggleStepSchema } from "@/lib/validation/steps";
 import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 
 
-
-export type Step = {
-  id: string;
-  taskId: string;
-  userId: string;
-  title: string;
-  position: number;
-  completedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
-};
 
 
 
