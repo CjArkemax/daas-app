@@ -8,6 +8,7 @@ type Session = {
   startedAt: Date;
   endedAt: Date;
   actualSeconds: number | null;
+  note: string | null;
 };
 
 function formatLocalTime(date: Date, timezone: string) {
@@ -24,19 +25,25 @@ export function SessionList({
   sessions: Session[], 
   timezone: string 
 }) {
-  return (
+    return (
     <ul className="space-y-2">
       {sessions.map((s) => (
-        <li key={s.id} className="flex items-baseline gap-3 text-sm">
-          <span className="text-muted-foreground font-mono">
-            {formatLocalTime(s.startedAt, timezone)}–{formatLocalTime(s.endedAt, timezone)}
-          </span>
-          <span>{s.projectName} · {s.taskTitle}</span>
-          <span className="ml-auto font-mono">
-            {formatDuration(s.actualSeconds ?? 0)}
-          </span>
+        <li key={s.id} className="text-sm">
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-muted-foreground">
+              {formatLocalTime(s.startedAt, timezone)}–{formatLocalTime(s.endedAt, timezone)}
+            </span>
+            <span>{s.projectName} · {s.taskTitle}</span>
+            <span className="ml-auto font-mono">
+              {formatDuration(s.actualSeconds ?? 0)}
+            </span>
+          </div>
+          {s.note && (
+            <p className="mt-0.5 text-xs text-muted-foreground">{s.note}</p>
+          )}
         </li>
       ))}
     </ul>
   );
 }
+

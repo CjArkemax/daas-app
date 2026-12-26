@@ -2,11 +2,14 @@
 import { db } from "@/db";
 import { focusSessions, tasks } from "@/db/schema";
 import { requireUser } from "@/lib/auth/requireUser";
-import { type SaveFocusSessionInput, saveFocusSessionSchema } from "@/lib/validation/sessions";
+import { type SaveFocusSessionInput, saveFocusSessionSchema, updateSessionNoteSchema } from "@/lib/validation/sessions";
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
-
+type ActionState = {
+  success: boolean;
+  error: string | null;
+};
 
 export async function saveFocusSession(input: SaveFocusSessionInput): Promise<{ success: true; id: string } | { success: false; error: string }> {
   const user = await requireUser();
@@ -60,4 +63,63 @@ export async function saveFocusSession(input: SaveFocusSessionInput): Promise<{ 
     return { success: true, id: existing.id };
    }
     return { success: true, id: inserted.id };
+}
+
+
+
+
+export async function updateSessionNote( _prevState: unknown, formData: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  
+  const rawClientSessionId = formData.get('clientSessionId');
+  const rawNote = formData.get('note');
+  
+  const clientSessionId = typeof rawClientSessionId === 'string' ? rawClientSessionId : '';
+  const note =
+  typeof rawNote === 'string' ? (rawNote === '' ? undefined : rawNote) : undefined;
+  
+  const parsed = updateSessionNoteSchema.safeParse({
+    clientSessionId,
+    note,
+  });
+  
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: parsed.error.issues[0]?.message ?? 'Invalid note input',
+    };
+  }
+  try {
+
+    const updated = await db
+      .update(focusSessions)
+      .set({
+        note: parsed.data.note?.trim() || null,
+      })
+      .where(
+        and(
+          eq(focusSessions.clientSessionId, parsed.data.clientSessionId),
+          eq(focusSessions.userId, user.id)
+        )
+      )
+      .returning({ id: focusSessions.id });
+
+    if (updated.length === 0) {
+      return {
+        success: false,
+        error: 'Session not found',
+      };
+    }
+
+    revalidatePath('/dashboard');
+    return {
+      success: true,
+      error: null,
+    };
+  } catch {
+    return {
+      success: false,
+      error: 'Failed to update session note',
+    };
+  }
 }

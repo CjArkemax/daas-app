@@ -1,0 +1,4 @@
+export const MAX_SESSION_MINUTES = 480; // 8h
+export const MIN_SESSION_MINUTES = 1;
+export const MAX_SESSION_SECONDS = MAX_SESSION_MINUTES * 60; // 28800
+export const DEFAULT_CUSTOM_MINUTES = 30;

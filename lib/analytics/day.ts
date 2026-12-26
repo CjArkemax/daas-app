@@ -50,6 +50,7 @@ return db
     startedAt: focusSessionsAnalytics.startedAt,
     endedAt: focusSessionsAnalytics.endedAt,
     actualSeconds: focusSessionsAnalytics.actualSeconds,
+    note: focusSessionsAnalytics.note,
   })
   .from(focusSessionsAnalytics)
   .innerJoin(tasks, eq(focusSessionsAnalytics.taskId, tasks.id))
