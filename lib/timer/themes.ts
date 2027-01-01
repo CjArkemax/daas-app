@@ -15,19 +15,19 @@ export const THEMES: Theme[] = [
     id: 'forest',
     label: 'Forest',
     videoSrc: '/themes/forest.mp4',
-    posterSrc: '/themes/default.png',
+    // posterSrc: '/themes/default.png',
   },
   {
     id: 'rain',
     label: 'Rain',
     videoSrc: '/themes/rain.mp4',
-    posterSrc: '/themes/default.png',
+    // posterSrc: '/themes/default.png',
   },
   {
     id: 'dusk',
     label: 'Dusk',
     videoSrc: '/themes/dusk.mp4',
-    posterSrc: '/themes/default.png',
+    // posterSrc: '/themes/default.png',
   },
   {
     id: 'plain',

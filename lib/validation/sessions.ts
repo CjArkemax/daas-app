@@ -21,3 +21,37 @@ export const updateSessionNoteSchema = z.object({
   note: z.string().trim().max(500).optional(),
 })
 export type UpdateSessionNoteInput = z.infer<typeof updateSessionNoteSchema>
+
+
+export const sessionFiltersSchema = z.object({
+  range: z.enum(['today','week','month','custom']).catch('today'),
+  projectId:z.uuid().optional().catch(undefined),
+  taskId: z.uuid().optional().catch(undefined),
+  from: z.iso.date().optional().catch(undefined),
+  to: z.iso.date().optional().catch(undefined),
+}).transform((data) => {
+  if(data.range === 'custom') {
+    if(!data.from || !data.to){
+      return{
+        ...data,
+        range: 'today' as const,
+        from: undefined,
+        to: undefined
+      };
+    }
+    return data;
+  }
+
+  return{
+    ...data,
+    from: undefined,
+    to: undefined,
+  }
+});
+export type SessionFiltersInput = z.infer<typeof sessionFiltersSchema>;
+
+
+export const deleteSessionSchema = z.object({
+  sessionId: z.uuid(),
+});
+export type DeleteSessionInput = z.infer<typeof deleteSessionSchema>;
